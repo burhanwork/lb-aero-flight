@@ -3,11 +3,14 @@ import { readFileSync, existsSync } from 'node:fs';
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const racing = readFileSync(new URL('../racing.html', import.meta.url), 'utf8');
 assert.ok(home.includes('href="/racing/"'));
-assert.ok(home.includes('class="flight-options"'));
-assert.ok(home.indexOf('class="flight-options"') < home.indexOf('id="training"'));
-assert.ok(home.indexOf('id="race-pilot"') > home.indexOf('id="training"'));
-assert.equal((home.match(/href="#race-pilot"/g) || []).length, 2, 'Navigation and hero link to the pilot search');
+const hero = home.indexOf('class="training-hero"');
+const race = home.indexOf('id="race-pilot"');
+assert.ok(hero >= 0 && hero < race && race < home.indexOf('id="training"'));
+assert.ok(home.includes('href="#race-pilot"'));
+assert.ok(!home.includes('team-zia-2028.webp'), 'Use only the supplied flyer for the pilot search');
 const search = home.split('id="race-pilot"')[1].split('</section>')[0];
+assert.match(search, /<img src="assets\/img\/team-zia-2028-flyer\.jpg" width="1280" height="720"/);
+assert.ok(search.includes('<dialog class="poster-viewer"'));
 for (const phrase of ['2028 National Championship Air Races', 'Roswell, New Mexico', 'Flight training in Moriarty', 'Candidate evaluation and test rides', 'Race qualification required', 'tel:+13014378728', 'href="assets/img/team-zia-2028-flyer.jpg"']) {
   assert.ok(search.includes(phrase), phrase);
 }
