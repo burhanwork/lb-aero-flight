@@ -11,4 +11,7 @@ assert.ok(css.includes('.brief-item p{font-size:16px;line-height:1.5}'),'Keep de
 assert.ok(!/object-fit:\s*cover/.test(css),'Keep complete aircraft artwork uncropped');
 assert.ok(!/overflow(?:-y)?:\s*hidden/.test(css.replace(/\.icon-library\{[^}]*\}/,'')),'Never hide content to simulate viewport fit');
 assert.ok(home.includes('id="training-team"'),'Team section is directly addressable for QA');
+const landscape = css.split('@media (min-width:701px) and (orientation:landscape)')[1];
+assert.match(landscape, /\.pilot-search\s*\{[^}]*order:\s*-1/, 'Show the poster first on landscape laptops');
+assert.match(landscape, /\.pilot-flyer\s*\{[^}]*100svh - var\(--header-h\) - var\(--contact-h\)/, 'Fit the complete poster between navigation and contact controls');
 console.log('PASS: full-width scenes, container-scaled typography, readable copy, compact mobile topics and uncropped artwork');

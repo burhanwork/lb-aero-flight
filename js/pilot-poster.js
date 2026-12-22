@@ -1,5 +1,10 @@
 // The original image link remains usable without JavaScript or dialog support.
 (() => {
+  const details = document.querySelector('.pilot-info');
+  details.addEventListener('toggle', () => {
+    if (details.open) details.scrollIntoView({ block: 'nearest' });
+  });
+
   const viewer = document.querySelector('.poster-viewer');
   if (!viewer?.showModal) return;
 
