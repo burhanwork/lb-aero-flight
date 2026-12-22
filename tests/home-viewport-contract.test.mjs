@@ -12,6 +12,10 @@ assert.ok(!/object-fit:\s*cover/.test(css),'Keep complete aircraft artwork uncro
 assert.ok(!/overflow(?:-y)?:\s*hidden/.test(css.replace(/\.icon-library\{[^}]*\}/,'')),'Never hide content to simulate viewport fit');
 assert.ok(home.includes('id="training-team"'),'Team section is directly addressable for QA');
 const landscape = css.split('@media (min-width:701px) and (orientation:landscape)')[1];
-assert.match(landscape, /\.pilot-search\s*\{[^}]*order:\s*-1/, 'Show the poster first on landscape laptops');
-assert.match(landscape, /\.pilot-flyer\s*\{[^}]*100svh - var\(--header-h\) - var\(--contact-h\)/, 'Fit the complete poster between navigation and contact controls');
+assert.match(landscape, /\.pilot-search\s*\{[^}]*order:\s*-1/, 'Show racing first on landscape laptops');
+const stage = landscape.match(/\.poster-stage\s*\{([^}]+)\}/)[1];
+assert.match(stage, /100svh - var\(--header-h\) - var\(--contact-h\)/, 'Reserve space for navigation and contact controls');
+assert.match(stage, /team-zia-2028-panorama\.webp.*cover/, 'Fill the available area with the panoramic scene');
+assert.doesNotMatch(stage, /width:|blur\(/, 'No width constraint or blurred margins on the racing scene');
+assert.match(home, /class="flyer-zoom" href="assets\/img\/team-zia-2028-flyer\.jpg"/, 'Keep the original poster accessible');
 console.log('PASS: full-width scenes, container-scaled typography, readable copy, compact mobile topics and uncropped artwork');

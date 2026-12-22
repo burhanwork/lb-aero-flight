@@ -31,7 +31,7 @@
         ? [(event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height]
         : [0.5, 0.5];
       viewer.showModal();
-      setSize(false, ...point);
+      setSize(link.classList.contains('flyer-zoom'), ...point);
     });
   }
 
