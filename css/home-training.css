@@ -222,7 +222,12 @@
   }
   .race-brand svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.5; }
   .race-brand small { font-size:inherit; }
-  .race-copy h1 { margin-top:9px; font-size:clamp(25px,7vw,44px); text-transform:uppercase; }
+  .race-copy h1 {
+    margin-top:9px;
+    font-size:clamp(36px,11.25vw,60px);
+    line-height:1.05;
+    text-transform:uppercase;
+  }
   .race-copy h1 br { display:none; }
   .race-copy h1 span { color:var(--race-gold); }
   .race-copy h1 span::before { content:" "; }
