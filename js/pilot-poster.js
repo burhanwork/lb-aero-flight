@@ -10,7 +10,7 @@
 
   const panel = viewer.querySelector('.poster-scroll');
   const toggle = viewer.querySelector('.poster-size');
-  const link = document.querySelector(".flyer-zoom");
+  const links = document.querySelectorAll(".flyer-zoom");
   const image = new Image(1280, 720);
   image.alt = "Original Team Zia 2028 race pilot recruitment poster";
   panel.append(image);
@@ -22,13 +22,15 @@
     panel.scrollTop = y * image.offsetHeight - panel.clientHeight / 2;
   }
 
-  link.setAttribute('aria-haspopup', 'dialog');
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (!image.hasAttribute('src')) image.src = link.href;
-    viewer.showModal();
-    setSize(true);
+  links.forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!image.hasAttribute('src')) image.src = link.href;
+      viewer.showModal();
+      setSize(true);
+    });
   });
 
   toggle.addEventListener('click', () => setSize(!panel.classList.contains('fit')));

@@ -12,7 +12,7 @@ assert.match(css, /object-position:center bottom/, 'Preserve the aircraft and ru
 assert.ok(!/overflow(?:-y)?:\s*hidden/.test(css.replace(/\.icon-library\{[^}]*\}/,'')),'Never hide content to simulate viewport fit');
 assert.ok(home.includes('id="training-team"'),'Team section is directly addressable for QA');
 const landscape = css.split('@media (min-width:701px) and (orientation:landscape)')[1];
-assert.match(landscape, /\.pilot-search\s*\{[^}]*order:\s*-1/, 'Show racing first on landscape laptops');
+assert.ok(home.indexOf('class="racer-feature"') < home.indexOf('class="training-hero"'));
 const stage = landscape.match(/\.poster-stage\s*\{([^}]+)\}/)[1];
 assert.match(stage, /100svh - var\(--header-h\) - var\(--contact-h\)/, 'Reserve space for navigation and contact controls');
 assert.match(landscape, /\.race-aircraft\s*\{[^}]*object-fit:contain/, 'Keep the entire Racer 6 aircraft in frame');

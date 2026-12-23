@@ -24,7 +24,7 @@
 .training-hero-copy{position:absolute;left:5.5%;top:5.5%;width:79%}
 .training-eyebrow{display:flex;align-items:center;gap:20px;font:500 clamp(14px,1.65vw,27px)/1.2 Oswald,sans-serif;letter-spacing:5px;text-transform:uppercase;margin-bottom:2vw}
 .training-eyebrow span{height:2px;width:30%;background:var(--training-red)}
-.training-hero h1{font:700 clamp(42px,6.05vw,112px)/1.06 Oswald,sans-serif;text-transform:uppercase;letter-spacing:-.6px;margin:0}
+.training-hero h2{font:700 clamp(42px,6.05vw,112px)/1.06 Oswald,sans-serif;text-transform:uppercase;letter-spacing:-.6px;margin:0}
 .training-home em{font-style:normal;color:var(--training-red)}
 .training-hero-sub{font:600 clamp(26px,3.5vw,64px)/1.16 Oswald,sans-serif;text-transform:uppercase;margin-top:10px}
 .training-motto{position:absolute;right:3.5%;top:5.5%;font:500 clamp(14px,1.5vw,25px)/1.65 Oswald,sans-serif;letter-spacing:3px;text-transform:uppercase;text-align:right}
@@ -93,7 +93,7 @@
  .training-hero,.training-team{width:100%;container-type:inline-size}
  .training-hero-copy{top:5.5%}
  .training-eyebrow{font-size:clamp(12px,1.65cqw,21px);letter-spacing:3px;margin-bottom:2cqw}
- .training-hero h1{font-size:clamp(38px,6.05cqw,73px)}
+ .training-hero h2{font-size:clamp(38px,6.05cqw,73px)}
  .training-hero-sub{font-size:clamp(24px,3.5cqw,42px)}
  .training-motto{font-size:clamp(12px,1.5cqw,18px);letter-spacing:2px}
  .aircraft-caption{font-size:clamp(12px,1.3cqw,16px)}
@@ -138,7 +138,7 @@
  .training-hero-art{aspect-ratio:3/4}
  .training-hero-copy{position:absolute;left:6%;top:6%;width:88%;padding:0;background:none}
  .training-eyebrow{font-size:13px;letter-spacing:3px;margin-bottom:18px;gap:14px}.training-eyebrow span{flex:1}
- .training-hero h1{font-size:clamp(27px,8.2vw,40px)}
+ .training-hero h2{font-size:clamp(27px,8.2vw,40px)}
  .training-hero-sub{font-size:clamp(22px,5.8vw,28px);margin-top:12px}
  .training-hero-art{margin-top:-1px}
  .training-motto{top:47%;bottom:auto;right:6%;font-size:11px;letter-spacing:1.5px;line-height:1.4}
@@ -222,10 +222,10 @@
   }
   .race-brand svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.5; }
   .race-brand small { font-size:inherit; }
-  .race-copy h2 { margin-top:9px; font-size:clamp(25px,7vw,44px); text-transform:uppercase; }
-  .race-copy h2 br { display:none; }
-  .race-copy h2 span { color:var(--race-gold); }
-  .race-copy h2 span::before { content:" "; }
+  .race-copy h1 { margin-top:9px; font-size:clamp(25px,7vw,44px); text-transform:uppercase; }
+  .race-copy h1 br { display:none; }
+  .race-copy h1 span { color:var(--race-gold); }
+  .race-copy h1 span::before { content:" "; }
   .race-season { margin-top:5px; font:600 14px/1.4 Oswald,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
   .race-intro { margin-top:7px; font-size:14px; line-height:1.45; max-width:45ch; }
   .race-aircraft { display:block; width:100%; height:auto; }
@@ -238,7 +238,7 @@
   .training-hero { display:flex; flex-direction:column; background:#10141a; }
   .training-hero-copy { position:relative; inset:auto; width:auto; order:-1; padding:22px 6% 16px; }
   .training-eyebrow { margin-bottom:12px; }
-  .training-hero h1 { font-size:clamp(25px,7vw,42px); }
+  .training-hero h2 { font-size:clamp(25px,7vw,42px); }
   .training-hero-sub { margin-top:8px; font-size:clamp(16px,4.3vw,23px); }
   .training-promo p, .training-team-copy>p:not(.training-locations), .pilot-info p, .pilot-info li {
     font-size:clamp(14px,3.75vw,15px);
@@ -287,7 +287,7 @@
     padding:24px 3.8vw;
   }
   .training-hero:after { display:none; }
-  .training-hero h1 { font-size:clamp(25px,3.35cqw,58px); }
+  .training-hero h2 { font-size:clamp(25px,3.35cqw,58px); }
   .training-hero-sub { font-size:clamp(17px,1.8cqw,29px); }
   .training-eyebrow { font-size:clamp(11px,1.05cqw,17px); margin-bottom:16px; }
   .training-motto { display:none; }
@@ -446,7 +446,6 @@ html:has(.poster-viewer[open]) { overflow:clip; }
   }
   .training-home .brand-jet { top:-6px; }
   .training-home #main-content { display:flex; flex-direction:column; }
-  .pilot-search { order:-1; scroll-margin-top:var(--header-h); }
   .poster-stage {
     position:relative;
     container-type:size;
@@ -508,7 +507,7 @@ html:has(.poster-viewer[open]) { overflow:clip; }
     clip-path:polygon(0 0,100% 0,55% 100%,0 100%);
     transform:skew(-12deg);
   }
-  .race-copy h2 {
+  .race-copy h1 {
     font-size:1em;
     line-height:1.08;
     letter-spacing:-.035em;
@@ -516,8 +515,8 @@ html:has(.poster-viewer[open]) { overflow:clip; }
     width:fit-content;
     transform:skew(-10deg);
   }
-  .race-copy h2 span {
-    display:block;
+  .race-copy h1 span {
+    display:inline;
     color:var(--race-gold);
     font-size:1.2em;
     line-height:1.04;
@@ -563,7 +562,7 @@ html:has(.poster-viewer[open]) { overflow:clip; }
   @container (min-aspect-ratio: 29/10) {
     .race-motto { right:3%; bottom:3%; font-size:3.65cqh; }
     .race-motto::before,.race-motto::after { width:2.2em; }
-    .race-copy h2 { margin-top:.18em; }
+    .race-copy h1 { margin-top:.18em; }
     .race-intro { font-size:min(1.55cqw,4.5cqh); margin-top:.75em; }
   }
   .pilot-contact {
@@ -619,3 +618,18 @@ html:has(.poster-viewer[open]) { overflow:clip; }
   .pilot-actions a { font-size:15px; padding-inline:8px; gap:6px; }
   .pilot-actions svg { width:17px; height:17px; }
 }
+
+.racer-pilot-link {
+  min-height:44px;
+  margin-top:22px;
+  padding:9px 14px;
+  font-size:clamp(13px,1.2vw,17px);
+}
+.pilot-flyer-preview {
+  display:block;
+  width:min(100%,1280px);
+  margin-inline:auto;
+  cursor:zoom-in;
+}
+.pilot-flyer-preview img { display:block; width:100%; height:auto; }
+.training-home .pilot-flyer-preview:focus-visible { outline-offset:-5px; }

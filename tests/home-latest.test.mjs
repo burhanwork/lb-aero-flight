@@ -5,11 +5,11 @@ const racing = readFileSync(new URL('../racing.html', import.meta.url), 'utf8');
 assert.ok(home.includes('href="/racing/"'));
 const hero = home.indexOf('class="training-hero"');
 const race = home.indexOf('id="race-pilot"');
-assert.ok(hero >= 0 && hero < race && race < home.indexOf('id="training"'));
+assert.ok(home.indexOf('class="racer-feature"') < hero && hero < home.indexOf('id="training"') && home.indexOf('id="training"') < race);
 assert.ok(home.includes('href="#race-pilot"'));
 assert.ok(home.includes('racer-6-flight.webp'), 'Preload the Racer 6 photograph');
 assert.ok(existsSync(new URL('../assets/img/racer-6-flight.webp',import.meta.url)));
-assert.match(home, /Race pilot<br><span>Wanted<\/span>/, 'Keep the recruitment headline as accessible text');
+assert.ok(home.includes("Lucky 13 Race Pilot Wanted, 2028 season"));
 const search = home.split('id="race-pilot"')[1].split('</section>')[0];
 assert.ok(search.includes('<dialog class="poster-viewer"'));
 for (const phrase of ['2028 National Championship Air Races', 'Roswell, New Mexico', 'Flight training in Moriarty', 'Candidate evaluation and test rides', 'Race qualification required', 'tel:+13014378728', 'href="assets/img/team-zia-2028-flyer.jpg"']) {
