@@ -15,7 +15,7 @@ const landscape = css.split('@media (min-width:701px) and (orientation:landscape
 assert.match(landscape, /\.pilot-search\s*\{[^}]*order:\s*-1/, 'Show racing first on landscape laptops');
 const stage = landscape.match(/\.poster-stage\s*\{([^}]+)\}/)[1];
 assert.match(stage, /100svh - var\(--header-h\) - var\(--contact-h\)/, 'Reserve space for navigation and contact controls');
-assert.match(stage, /team-zia-2028-panorama\.webp.*cover/, 'Fill the available area with the panoramic scene');
+assert.match(landscape, /\.race-aircraft\s*\{[^}]*object-fit:contain/, 'Keep the entire Racer 6 aircraft in frame');
 assert.doesNotMatch(stage, /width:|blur\(/, 'No width constraint or blurred margins on the racing scene');
 assert.match(home, /class="flyer-zoom" href="assets\/img\/team-zia-2028-flyer\.jpg"/, 'Keep the original poster accessible');
 console.log('PASS: full-width scenes, container-scaled typography, readable copy, compact mobile topics and uncropped artwork');
