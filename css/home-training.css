@@ -1,8 +1,8 @@
 .training-home{--training-red:#e71926;--header-h:100px;background:#080809;color:#fff}
 .training-width{width:100%;max-width:1640px;margin:0 auto;padding-inline:clamp(24px,3.4vw,56px)}
 .icon-library{position:absolute;width:0;height:0;overflow:hidden}
-.training-skip{position:fixed;top:8px;left:8px;z-index:100;padding:12px 18px;background:white;color:black;transform:translateY(-150%)}
-.training-skip:focus{transform:none}
+.training-skip{position:fixed;top:8px;left:8px;z-index:100;padding:12px 18px;background:white;color:black;clip-path:inset(50%)}
+.training-skip:focus{clip-path:none}
 .training-home a:focus-visible,.training-home button:focus-visible{outline:3px solid #fff;outline-offset:5px}
 .training-home .site-header{background:#050505}
 .training-home .brand-mark{font-size:clamp(29px,3.3vw,46px)}
@@ -144,12 +144,13 @@
  .training-motto{top:47%;bottom:auto;right:6%;font-size:11px;letter-spacing:1.5px;line-height:1.4}
  .aircraft-caption{left:auto;right:6%;bottom:3%;font-size:11px;letter-spacing:1px}
  .training-brief{grid-template-columns:1fr;padding-top:20px}
- .training-rate{margin:0 0 4px;padding:20px 24px}.rate-amount{font-size:64px}.rate-unit{font-size:28px}.rate-note{font-size:13px}
- .brief-item{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:22px 8px;border-bottom:1px solid #38383c}
- .brief-item+.brief-item:before{display:none}.brief-item .training-icon{grid-row:span 2;margin-top:4px}
- .brief-item h2{font-size:25px;margin:0 0 8px}.brief-item h2 br{display:none}.brief-item p{font-size:16px;line-height:1.5;max-width:none}
+ .training-rate{margin:0 0 4px;padding:16px 20px}.rate-amount{font-size:clamp(44px,13vw,64px)}.rate-unit{font-size:clamp(19px,6vw,27px)}.rate-note{font-size:12px}
+ .brief-item{display:grid;grid-template-columns:25px minmax(0,1fr);align-items:center;gap:7px 10px;padding:15px 0;border-bottom:1px solid #38383c}
+ .brief-item+.brief-item:before{display:none}.brief-item .training-icon{width:25px;height:25px}
+ .brief-item h2{font-size:clamp(18px,5vw,22px);margin:0}.brief-item h2 br{display:none}
+ .brief-item p{grid-column:1/-1;font-size:16px;line-height:1.5;max-width:55ch}
  .training-syllabus{grid-template-columns:repeat(3,1fr);padding-top:0;margin-top:18px}
- .training-syllabus li{min-height:100px;padding:14px 4px;border-bottom:1px solid #444448}
+ .training-syllabus li{min-height:87px;padding:11px 4px;border-bottom:1px solid #444448}
  .training-syllabus li:nth-child(3n){border-right:0}.training-syllabus .training-icon{width:30px;height:30px}.training-syllabus span{font-size:12px;letter-spacing:.5px}
  .training-actions{width:100%;grid-template-columns:1fr;gap:14px;margin-top:24px}.training-button{min-height:58px;font-size:18px;padding:14px 16px}
  .training-team{display:flex;flex-direction:column}.training-team-art{min-height:0}.training-team:after{display:none}.training-team-copy{position:static;order:-1;width:100%;padding:30px 24px 8px}
@@ -157,6 +158,7 @@
  .training-locations{font-size:14px;margin-top:22px}.team-zia-mark{width:58px;height:58px}
  .veteran-mark{position:static;align-self:flex-end;margin:0 20px 20px;padding:12px 16px}
  .training-footer{flex-direction:column;text-align:center;padding-block:14px;gap:6px}
+ .training-footer nav{gap:0 16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.training-home *{animation:none!important;transition:none!important}}
 /* Scoped short-film feature: retain the established homepage composition. */
@@ -352,6 +354,11 @@ html:has(.poster-viewer[open]) { overflow:clip; }
   .training-home .brand-mark { font-size:23px; }
   .training-home .header-inner { gap:10px; }
   .training-promo-actions { grid-template-columns:100%; }
+}
+@media (max-width:340px) {
+  .training-home .header-inner { padding-inline:14px; }
+  .pilot-resources { flex-wrap:wrap; justify-content:center; column-gap:12px; }
+  .training-syllabus span { overflow-wrap:anywhere; }
 }
 
 /* Landscape screens lead with the racing scene. Reserve space for the header and
