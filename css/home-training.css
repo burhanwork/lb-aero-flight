@@ -202,6 +202,35 @@
 
 /* Portrait layouts retain the original poster. */
 .race-scene { display:none; }
+@media (max-width:700px), (orientation:portrait) {
+  .race-scene {
+    display:grid;
+    background:#101722;
+  }
+  .race-copy {
+    grid-row:1;
+    padding:20px clamp(16px,5vw,36px);
+  }
+  .race-brand {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:var(--race-gold);
+    font:600 13px/1.3 Oswald,sans-serif;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+  }
+  .race-brand svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.5; }
+  .race-brand small { font-size:inherit; }
+  .race-copy h2 { margin-top:9px; font-size:clamp(25px,7vw,44px); text-transform:uppercase; }
+  .race-copy h2 br { display:none; }
+  .race-copy h2 span { color:var(--race-gold); }
+  .race-copy h2 span::before { content:" "; }
+  .race-season { margin-top:5px; font:600 14px/1.4 Oswald,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .race-intro { margin-top:7px; font-size:14px; line-height:1.45; max-width:45ch; }
+  .race-aircraft { display:block; width:100%; height:auto; }
+  .race-motto, .pilot-search .pilot-flyer { display:none; }
+}
 .training-home { --race-gold:#ffcc31; }
 .training-motto, .aircraft-caption { text-shadow:0 1px 3px #000, 0 1px 8px #000; }
 .training-hero-sub { text-shadow:0 2px 8px #000a; }
