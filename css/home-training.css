@@ -157,8 +157,31 @@
  .training-team h2{font-size:32px}.training-team-copy>p:not(.training-locations){font-size:16px;line-height:1.5;max-width:520px}
  .training-locations{font-size:14px;margin-top:22px}.team-zia-mark{width:58px;height:58px}
  .veteran-mark{position:static;align-self:flex-end;margin:0 20px 20px;padding:12px 16px}
- .training-footer{flex-direction:column;text-align:center;padding-block:14px;gap:6px}
- .training-footer nav{gap:0 16px}
+ .training-footer {
+   display:grid;
+   justify-content:stretch;
+   gap:12px;
+   padding-block:14px 18px;
+   text-align:center;
+ }
+ .training-footer nav {
+   display:grid;
+   grid-template-columns:repeat(3,minmax(0,1fr));
+   order:-1;
+   gap:0;
+   border-bottom:1px solid #34363b;
+   padding-bottom:8px;
+ }
+ .training-footer a {
+   justify-content:center;
+   min-height:48px;
+   padding:5px 8px;
+   color:#f4f5f7;
+   line-height:1.35;
+ }
+ .training-footer a+a { border-left:1px solid #34363b; }
+ .training-footer a:hover { text-decoration:underline; }
+ .training-footer p { line-height:1.5; text-wrap:balance; }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.training-home *{animation:none!important;transition:none!important}}
 /* Scoped short-film feature: retain the established homepage composition. */
