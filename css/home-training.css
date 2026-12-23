@@ -180,6 +180,28 @@
 .training-home { --race-gold:#ffcc31; }
 .training-motto, .aircraft-caption { text-shadow:0 1px 3px #000, 0 1px 8px #000; }
 .training-hero-sub { text-shadow:0 2px 8px #000a; }
+@media (min-width:701px) {
+  .training-hero {
+    display:grid;
+    grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+    align-items:center;
+    background:#10141a;
+  }
+  .training-hero picture { grid-area:1 / 2; }
+  .training-hero-copy {
+    position:relative;
+    grid-area:1 / 1;
+    inset:auto;
+    width:auto;
+    padding:24px 3.8vw;
+  }
+  .training-hero:after { display:none; }
+  .training-hero h1 { font-size:clamp(25px,3.35cqw,58px); }
+  .training-hero-sub { font-size:clamp(17px,1.8cqw,29px); }
+  .training-eyebrow { font-size:clamp(11px,1.05cqw,17px); margin-bottom:16px; }
+  .training-motto { display:none; }
+  .aircraft-caption { font-size:clamp(10px,.85cqw,14px); }
+}
 .training-home .brand-jet { top:-9px; }
 .training-home .main-nav a[href="#race-pilot"] { color:var(--race-gold); }
 .training-home .main-nav a[href="#race-pilot"]::after { background:var(--race-gold); }
