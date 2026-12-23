@@ -215,6 +215,18 @@
     font-size:clamp(14px,3.75vw,15px);
     line-height:1.5;
   }
+  .training-actions { gap:9px; margin-top:18px; }
+  .training-actions .training-button,
+  .training-promo-actions .training-button,
+  .pilot-actions .training-button {
+    min-height:44px;
+    padding:8px 10px;
+    gap:8px;
+    font-size:clamp(13px,3.7vw,16px);
+    letter-spacing:.045em;
+  }
+  .training-actions .training-button span { font-size:1.25em; }
+  .training-promo-actions { gap:8px; margin-top:16px; }
   .training-hero-art { height:48vw; aspect-ratio:auto; object-fit:cover; object-position:center bottom; margin:0; }
   .training-hero:after, .training-motto { display:none; }
   .aircraft-caption { bottom:8px; }
