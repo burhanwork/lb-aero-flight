@@ -227,6 +227,17 @@
   }
   .training-actions .training-button span { font-size:1.25em; }
   .training-promo-actions { gap:8px; margin-top:16px; }
+  .training-promo-play { width:52px; height:52px; }
+  .training-team-copy { padding:26px 20px 22px; }
+  .training-team-copy .team-zia-mark { display:none; }
+  .veteran-mark {
+    align-self:stretch;
+    margin:0;
+    padding:16px 20px;
+    gap:12px;
+  }
+  .veteran-mark svg { width:34px; height:34px; flex:none; }
+  .veteran-mark br { display:none; }
   .training-hero-art { height:48vw; aspect-ratio:auto; object-fit:cover; object-position:center bottom; margin:0; }
   .training-hero:after, .training-motto { display:none; }
   .aircraft-caption { bottom:8px; }
