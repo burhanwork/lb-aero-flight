@@ -11,7 +11,6 @@ assert.ok(home.includes('racer-6-flight.webp'), 'Preload the Racer 6 photograph'
 assert.ok(existsSync(new URL('../assets/img/racer-6-flight.webp',import.meta.url)));
 assert.match(home, /Race pilot<br><span>Wanted<\/span>/, 'Keep the recruitment headline as accessible text');
 const search = home.split('id="race-pilot"')[1].split('</section>')[0];
-assert.match(search, /<img src="assets\/img\/team-zia-2028-flyer\.jpg" width="1280" height="720"/);
 assert.ok(search.includes('<dialog class="poster-viewer"'));
 for (const phrase of ['2028 National Championship Air Races', 'Roswell, New Mexico', 'Flight training in Moriarty', 'Candidate evaluation and test rides', 'Race qualification required', 'tel:+13014378728', 'href="assets/img/team-zia-2028-flyer.jpg"']) {
   assert.ok(search.includes(phrase), phrase);

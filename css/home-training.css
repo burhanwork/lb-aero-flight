@@ -229,7 +229,7 @@
   .race-season { margin-top:5px; font:600 14px/1.4 Oswald,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
   .race-intro { margin-top:7px; font-size:14px; line-height:1.45; max-width:45ch; }
   .race-aircraft { display:block; width:100%; height:auto; }
-  .race-motto, .pilot-search .pilot-flyer { display:none; }
+  .race-motto { display:none; }
 }
 .training-home { --race-gold:#ffcc31; }
 .training-motto, .aircraft-caption { text-shadow:0 1px 3px #000, 0 1px 8px #000; }
@@ -301,9 +301,6 @@ html:has(.training-home) { scroll-padding-top:0; }
   background:#0d111a;
   border-block:1px solid #ffffff38;
 }
-.pilot-flyer, .pilot-flyer img { display:block; width:100%; height:auto; }
-.pilot-flyer { cursor:zoom-in; }
-.training-home .pilot-flyer:focus-visible { outline-offset:-5px; }
 .pilot-contact, .pilot-heading, .pilot-actions, .pilot-resources, .pilot-resources a {
   display:flex;
   align-items:center;
@@ -450,7 +447,6 @@ html:has(.poster-viewer[open]) { overflow:clip; }
   .training-home .brand-jet { top:-6px; }
   .training-home #main-content { display:flex; flex-direction:column; }
   .pilot-search { order:-1; scroll-margin-top:var(--header-h); }
-  .pilot-flyer { display:none; }
   .poster-stage {
     position:relative;
     container-type:size;

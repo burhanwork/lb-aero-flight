@@ -14,12 +14,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#080809">
   <link rel="icon" href="/favicon.ico">
-  <link rel="preload" as="image" href="assets/img/racer-6-flight.webp" media="(min-width:701px) and (orientation:landscape)">
-  <link rel="preload" as="image" href="assets/img/lucky-13-training-mobile.webp" media="(max-width:700px)">
+  <link rel="preload" as="image" imagesrcset="assets/img/racer-6-800.webp 800w, assets/img/racer-6-1280.webp 1280w, assets/img/racer-6-flight.webp 2192w" imagesizes="66vw" fetchpriority="high" media="(min-width:701px) and (orientation:landscape)">
+  <link rel="preload" as="image" imagesrcset="assets/img/training-runway-480.webp 480w, assets/img/training-runway-800.webp 800w" imagesizes="100vw" fetchpriority="high" media="(max-width:700px)">
   <link rel="preload" href="assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css?v=110">
-  <link rel="stylesheet" href="css/home-training.css?v=racer-6-mobile">
+  <link rel="stylesheet" href="css/home-training.css?v=responsive-images">
 </head>
 <body class="training-home">
   <a class="training-skip" href="#main-content">Skip to content</a>
@@ -54,7 +54,7 @@
   </header>
   <main id="main-content">
     <section class="training-hero" aria-labelledby="training-title">
-      <picture><source media="(max-width:700px)" srcset="assets/img/lucky-13-training-mobile.webp" width="1086" height="1448"><img class="training-hero-art" src="assets/img/lucky-13-training-hero.webp" width="1632" height="964" alt="Cinematic illustration of Lucky 13, a silver and burgundy L-29, on a New Mexico runway at sunset." fetchpriority="high"></picture>
+      <picture><source media="(max-width:700px)" srcset="assets/img/training-runway-480.webp 480w, assets/img/training-runway-800.webp 800w" sizes="100vw" width="1086" height="521"><img class="training-hero-art" src="assets/img/lucky-13-training-hero.webp" srcset="assets/img/training-runway-960.webp 960w, assets/img/lucky-13-training-hero.webp 1632w" sizes="60vw" width="1632" height="964" alt="Cinematic illustration of Lucky 13, a silver and burgundy L-29, on a New Mexico runway at sunset." loading="lazy" decoding="async"></picture>
       <div class="training-hero-copy">
         <p class="training-eyebrow">L-29 jet training <span></span></p>
         <h1 id="training-title">LB AeroFlight is<br><em>open for business.</em></h1>
@@ -66,7 +66,7 @@
     <section class="pilot-search" id="race-pilot" aria-labelledby="race-title">
       <div class="poster-stage">
         <div class="race-scene">
-          <img class="race-aircraft" src="assets/img/racer-6-flight.webp" width="2192" height="1246" alt="Team Zia Racer 6, a red and white L-29 Delfín, in flight." loading="lazy">
+          <img class="race-aircraft" src="assets/img/racer-6-flight.webp" srcset="assets/img/racer-6-800.webp 800w, assets/img/racer-6-1280.webp 1280w, assets/img/racer-6-flight.webp 2192w" sizes="(min-width:701px) and (orientation:landscape) 66vw, 100vw" decoding="async" width="2192" height="1246" alt="Team Zia Racer 6, a red and white L-29 Delfín, in flight." loading="lazy">
           <div class="race-copy">
             <div class="race-brand">
               <svg aria-hidden="true"><use href="#zia"/></svg>
@@ -78,9 +78,6 @@
           </div>
           <p class="race-motto">Train <span>•</span> Qualify <span>•</span> Race</p>
         </div>
-        <a class="pilot-flyer" href="assets/img/team-zia-2028-flyer.jpg" aria-label="Enlarge the Team Zia 2028 race pilot poster">
-          <img src="assets/img/team-zia-2028-flyer.jpg" width="1280" height="720" alt="Team Zia Jet Racing seeks an L-29 Delfín race pilot for the 2028 season. Details and contact information follow.">
-        </a>
       </div>
       <div class="training-width">
         <div class="pilot-contact">
@@ -155,12 +152,12 @@
         <div class="training-promo-actions"><a class="training-button" href="/contact/?training=l29#contactForm">Schedule training</a><a class="training-button training-button-outline" href="assets/video/lba-training-promo.mp4" download>Download video</a></div>
       </div>
       <div class="training-promo-media">
-        <video id="training-promo-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/img/lba-training-promo.jpg" aria-label="LB AeroFlight training overview, silent with on-screen text"><source src="assets/video/lba-training-promo.mp4" type="video/mp4">Your browser does not support video playback.</video>
+        <video id="training-promo-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/img/training-video-poster.webp" aria-label="LB AeroFlight training overview, silent with on-screen text"><source src="assets/video/lba-training-promo.mp4" type="video/mp4">Your browser does not support video playback.</video>
         <button class="training-promo-play" type="button" aria-label="Play the training overview" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l13-8z" fill="currentColor"/></svg></button>
       </div>
     </section>
     <section class="training-team" id="training-team" aria-labelledby="training-team-title">
-      <img class="training-team-art" src="assets/img/lucky-13-team-flight.webp" width="1839" height="855" loading="lazy" alt="Illustration of Lucky 13 and a second Team Zia L-29 flying over New Mexico mountains.">
+      <img class="training-team-art" src="assets/img/lucky-13-team-flight.webp" srcset="assets/img/training-formation-800.webp 800w, assets/img/lucky-13-team-flight.webp 1839w" sizes="100vw" decoding="async" width="1839" height="855" loading="lazy" alt="Illustration of Lucky 13 and a second Team Zia L-29 flying over New Mexico mountains.">
       <div class="training-team-copy">
         <div class="team-rule" aria-hidden="true"></div>
         <h2 id="training-team-title">Fly with a team<br>that actually<br><em>flies them.</em></h2>
@@ -173,7 +170,7 @@
   </main>
   <footer class="training-footer training-width"><p>© 2026 LB AeroFlight.com. All rights reserved.</p><nav aria-label="Footer navigation"><a href="/team/">Meet the team</a><a href="/racing/">Team Zia race program</a><a href="/contact/">Contact</a></nav></footer>
   <script src="js/main.js?v=3" defer></script>
-  <script src="js/pilot-poster.js?v=3" defer></script>
+  <script src="js/pilot-poster.js?v=4" defer></script>
   <script src="js/training-promo.js?v=2" defer></script>
 </body>
 </html>
