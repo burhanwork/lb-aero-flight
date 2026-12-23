@@ -8,7 +8,7 @@ assert.ok(home.includes('Get your L-29 checkout<br>in New Mexico.'));
 assert.ok(home.includes('Per hour + fuel'));
 assert.ok(!/per flight|Albuquerque/i.test(home));
 assert.ok(home.includes('Double Eagle<br> &amp; Moriarty'));
-assert.ok(home.includes('2028 race pilot inquiries'));
+assert.ok(home.includes('2028 race pilot details'));
 const syllabus = home.split('class="training-syllabus"')[1].split('</ul>')[0];
 assert.equal((syllabus.match(/<li><svg class="training-icon"/g)||[]).length,6);
 assert.ok(css.includes('@media(max-width:1040px)'));
