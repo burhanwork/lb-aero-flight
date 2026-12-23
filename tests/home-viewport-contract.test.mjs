@@ -8,7 +8,7 @@ assert.ok(css.includes('container-type:inline-size'),'Scene typography must resp
 assert.ok(css.includes('6.05cqw'),'Hero text must scale with its scene, not viewport width');
 assert.ok(css.includes('grid-template-columns:repeat(3,1fr)'),'Mobile topics use a shorter two-row grid');
 assert.ok(css.includes('.brief-item p{font-size:16px;line-height:1.5}'),'Keep desktop briefing copy readable at 16px');
-assert.ok(!/object-fit:\s*cover/.test(css),'Keep complete aircraft artwork uncropped');
+assert.match(css, /object-position:center bottom/, 'Preserve the aircraft and runway in the compact mobile crop');
 assert.ok(!/overflow(?:-y)?:\s*hidden/.test(css.replace(/\.icon-library\{[^}]*\}/,'')),'Never hide content to simulate viewport fit');
 assert.ok(home.includes('id="training-team"'),'Team section is directly addressable for QA');
 const landscape = css.split('@media (min-width:701px) and (orientation:landscape)')[1];
