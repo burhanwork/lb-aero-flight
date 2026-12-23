@@ -148,7 +148,7 @@
  .brief-item{display:grid;grid-template-columns:25px minmax(0,1fr);align-items:center;gap:7px 10px;padding:15px 0;border-bottom:1px solid #38383c}
  .brief-item+.brief-item:before{display:none}.brief-item .training-icon{width:25px;height:25px}
  .brief-item h2{font-size:clamp(18px,5vw,22px);margin:0}.brief-item h2 br{display:none}
- .brief-item p{grid-column:1/-1;font-size:16px;line-height:1.5;max-width:55ch}
+ .brief-item p{grid-column:1/-1;font-size:clamp(14px,3.75vw,15px);line-height:1.48;max-width:55ch}
  .training-syllabus{grid-template-columns:repeat(3,1fr);padding-top:0;margin-top:18px}
  .training-syllabus li{min-height:87px;padding:11px 4px;border-bottom:1px solid #444448}
  .training-syllabus li:nth-child(3n){border-right:0}.training-syllabus .training-icon{width:30px;height:30px}.training-syllabus span{font-size:12px;letter-spacing:.5px}
@@ -187,7 +187,11 @@
   .training-hero-copy { position:relative; inset:auto; width:auto; order:-1; padding:22px 6% 16px; }
   .training-eyebrow { margin-bottom:12px; }
   .training-hero h1 { font-size:clamp(25px,7vw,42px); }
-  .training-hero-sub { margin-top:8px; font-size:clamp(17px,4.6vw,25px); }
+  .training-hero-sub { margin-top:8px; font-size:clamp(16px,4.3vw,23px); }
+  .training-promo p, .training-team-copy>p:not(.training-locations), .pilot-info p, .pilot-info li {
+    font-size:clamp(14px,3.75vw,15px);
+    line-height:1.5;
+  }
   .training-hero-art { height:48vw; aspect-ratio:auto; object-fit:cover; object-position:center bottom; margin:0; }
   .training-hero:after, .training-motto { display:none; }
   .aircraft-caption { bottom:8px; }
