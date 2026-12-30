@@ -1,0 +1,52 @@
+.faq-intro {
+  padding-block:clamp(42px,6vw,100px);
+  background:linear-gradient(90deg,#060914 34%,#070b17b8 44%,transparent 72%),url("/assets/img/lucky-13-training-hero.webp") right 66% / 66% auto no-repeat;
+}
+.faq-intro p:first-child,.faq-jumps a {
+  font:600 clamp(13px,1.2vw,17px)/1.5 Oswald,sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.faq-intro p:first-child { color:#ffcd3d; }
+.faq-intro h1,.faq-group h2,.faq-end p {
+  font:700 clamp(38px,5.2vw,86px)/1.12 Oswald,sans-serif;
+  text-transform:uppercase;
+}
+.faq-intro h1 { margin:16px 0 22px; }
+.faq-intro em { display:block; color:#ff3942; font-style:normal; }
+.faq-intro p:last-child { max-width:min(38vw,46ch); font-size:clamp(16px,1.4vw,21px); }
+.faq-jumps,.faq-end { display:flex; justify-content:center; gap:clamp(18px,4vw,60px); align-items:center; background:#111620; }
+.faq-jumps a { display:flex; align-items:center; min-height:60px; }
+.faq-jumps a::after { content:"↓"; color:#ffcd3d; margin-left:.5em; }
+.faq-jumps a:hover,.faq-group summary:hover { color:#ffcd3d; }
+.faq-group { width:min(92%,940px); margin:0 auto; padding-top:clamp(36px,5vw,74px); scroll-margin-top:var(--header-h); }
+.faq-group h2 { font-size:clamp(28px,3vw,46px); border-left:5px solid var(--training-red); padding-left:16px; }
+.faq-group p,.faq-intro p { line-height:1.65; color:#e0e3ea; }
+.faq-group>p { margin-top:14px; }
+.faq-group details { border-bottom:1px solid #373943; }
+.faq-group details:first-of-type { border-top:1px solid #373943; margin-top:26px; }
+.faq-group summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  cursor:pointer;
+  padding:20px 4px;
+  font:600 clamp(17px,1.5vw,22px)/1.4 Inter,sans-serif;
+}
+.faq-group summary::-webkit-details-marker { display:none; }
+.faq-group summary:focus-visible { outline:3px solid #ffcd3d; }
+.faq-group summary::after { content:""; flex:none; width:18px; height:18px; background:linear-gradient(#ffcd3d 0 0) center/100% 2px no-repeat,linear-gradient(#ffcd3d 0 0) center/2px 100% no-repeat; }
+.faq-group details[open] summary::after { background-size:100% 2px,0 0; }
+.faq-group details p { max-width:75ch; padding:0 4px 22px; font-size:clamp(16px,1.3vw,18px); }
+.faq-end { margin-top:52px; padding:36px 5%; }
+.faq-end p { font-size:clamp(20px,2.2vw,34px); }
+.faq-end .training-button { font-size:17px; background:#c8101c; min-height:52px; }
+@media(max-width:900px){
+  .faq-intro { padding:32px 0 48vw; background:linear-gradient(#070b17 calc(100% - 54vw),transparent calc(100% - 32vw)),url("/assets/img/lucky-13-training-hero.webp") center bottom/100% auto no-repeat; }
+  .faq-intro p:last-child { max-width:100%; }
+  .faq-intro h1 { font-size:clamp(28px,8.4vw,52px); }
+  .faq-end { flex-direction:column; text-align:center; }
+  .faq-group { width:89%; }
+}
+.training-home .main-nav a[aria-current="page"] { color:#ffcd3d; }
