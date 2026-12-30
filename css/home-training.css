@@ -54,7 +54,7 @@
 .training-team h2{font:700 clamp(27px,3.3vw,61px)/1.05 Oswald,sans-serif;text-transform:uppercase}
 .training-team-copy>p:not(.training-locations){font:400 clamp(13px,1.3vw,18px)/1.45 Inter,sans-serif;margin-top:20px;max-width:420px}
 .training-locations{font:500 clamp(12px,1.3vw,20px)/1.6 Oswald,sans-serif;letter-spacing:3px;text-transform:uppercase;margin-top:22px}
-.training-locations span{font-size:.85em;letter-spacing:2px}
+.training-locations span{font-size:max(11px,.85em);letter-spacing:2px}
 .team-zia-mark{display:block;width:80px;height:80px;fill:none;stroke:var(--training-red);stroke-width:2.2;margin-top:20px}
 .veteran-mark{position:absolute;right:3%;bottom:5%;z-index:1;display:flex;align-items:center;gap:14px;background:#101113;color:#fff;padding:16px 20px}
 .veteran-mark svg{width:46px;height:46px;fill:none;stroke:var(--training-red);stroke-width:2.2}
@@ -222,15 +222,15 @@
   }
   .race-brand svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.5; }
   .race-brand small { font-size:inherit; }
-  .race-copy h1 {
+  .race-copy h2 {
     margin-top:9px;
     font-size:clamp(36px,11.25vw,60px);
     line-height:1.05;
     text-transform:uppercase;
   }
-  .race-copy h1 br { display:none; }
-  .race-copy h1 span { color:var(--race-gold); }
-  .race-copy h1 span::before { content:" "; }
+  .race-copy h2 br { display:none; }
+  .race-copy h2 span { color:var(--race-gold); }
+  .race-copy h2 span::before { content:" "; }
   .race-season { margin-top:5px; font:600 14px/1.4 Oswald,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
   .race-intro { margin-top:7px; font-size:14px; line-height:1.45; max-width:45ch; }
   .race-aircraft { display:block; width:100%; height:auto; }
@@ -296,7 +296,7 @@
   .training-hero-sub { font-size:clamp(17px,1.8cqw,29px); }
   .training-eyebrow { font-size:clamp(11px,1.05cqw,17px); margin-bottom:16px; }
   .training-motto { display:none; }
-  .aircraft-caption { font-size:clamp(10px,.85cqw,14px); }
+  .aircraft-caption { font-size:clamp(12px,.85cqw,14px); }
 }
 .training-home .brand-jet { top:-9px; }
 .training-home .main-nav a[href="#race-pilot"] { color:var(--race-gold); }
@@ -510,7 +510,7 @@ html:has(.poster-viewer[open]) { overflow:clip; }
   .race-brand span { transform:skew(-12deg); }
   .race-brand small {
     display:block;
-    font:600 .32em/1 Inter,sans-serif;
+    font:600 max(11px,.32em)/1 Inter,sans-serif;
     letter-spacing:.4em;
     margin-top:.46em;
   }
@@ -522,7 +522,7 @@ html:has(.poster-viewer[open]) { overflow:clip; }
     clip-path:polygon(0 0,100% 0,55% 100%,0 100%);
     transform:skew(-12deg);
   }
-  .race-copy h1 {
+  .race-copy h2 {
     font-size:1em;
     line-height:1.08;
     letter-spacing:-.035em;
@@ -530,7 +530,7 @@ html:has(.poster-viewer[open]) { overflow:clip; }
     width:fit-content;
     transform:skew(-10deg);
   }
-  .race-copy h1 span {
+  .race-copy h2 span {
     display:inline;
     color:var(--race-gold);
     font-size:1.2em;
@@ -577,7 +577,7 @@ html:has(.poster-viewer[open]) { overflow:clip; }
   @container (min-aspect-ratio: 29/10) {
     .race-motto { right:3%; bottom:3%; font-size:3.65cqh; }
     .race-motto::before,.race-motto::after { width:2.2em; }
-    .race-copy h1 { margin-top:.18em; }
+    .race-copy h2 { margin-top:.18em; }
     .race-intro { font-size:min(1.55cqw,4.5cqh); margin-top:.75em; }
   }
 
@@ -594,11 +594,210 @@ html:has(.poster-viewer[open]) { overflow:clip; }
   padding:9px 14px;
   font-size:clamp(13px,1.2vw,17px);
 }
+
+/* Lucky 13 recruitment poster */
 .pilot-flyer-preview {
-  display:block;
-  width:min(100%,1280px);
-  margin-inline:auto;
-  cursor:zoom-in;
+  --gold:#ffca19;
+  --edge:4vw;
+  display:grid;
+  --poster-height:clamp(37vw, calc(100svh - var(--header-h)), 61vw);
+  --sky-space:clamp(40px, 9svh, 76px);
+  height:calc(var(--poster-height) + var(--sky-space));
+  grid-template-rows:1fr calc(var(--poster-height) * .19) calc(var(--poster-height) * .14);
+  background:#080b12;
+  color:white;
+  font:500 1.25vw/1.2 Oswald,sans-serif;
+  text-transform:uppercase;
 }
-.pilot-flyer-preview img { display:block; width:100%; height:auto; }
-.training-home .pilot-flyer-preview:focus-visible { outline-offset:-5px; }
+.wanted-scene {
+  position:relative;
+  background:linear-gradient(90deg,#040918ec,#070d1eb5 27%,transparent 61%),
+    linear-gradient(0deg,#080b12,transparent 20%),url("../assets/img/pilot-desert.webp") center 70%/cover;
+}
+.wanted-mast,.wanted-contact,.wanted-steps ul,.wanted-steps strong,.wanted-steps li,
+.wanted-copy b,.wanted-contact a,.wanted-mast h1 {
+  display:flex;
+  align-items:center;
+}
+.wanted-mast,.wanted-contact,.wanted-steps ul {
+  padding-inline:var(--edge);
+  justify-content:space-between;
+}
+.wanted-mast { height:25%; align-items:flex-start; padding-top:min(1.3vw,2svh); }
+.wanted-mast img { width:25%; max-height:100%; object-fit:contain; object-position:left top; }
+.wanted-mast h1 {
+  font:700 min(3.6vw,7.2svh)/1 Oswald,sans-serif;
+  letter-spacing:-.025em;
+  transform:skewX(-12deg);
+  margin-right:.16em;
+  filter:drop-shadow(0 4px 6px #0006);
+}
+.wanted-mast h1 span { background:var(--gold); color:#090a0e; padding:.07em .46em .14em; }
+.wanted-mast small { background:#cd101a; font-size:max(11px,.59em); letter-spacing:.025em; padding:.5em .75em .55em; }
+.wanted-copy {
+  position:absolute;
+  left:var(--edge);
+  top:61%;
+  transform:translateY(-50%);
+  text-shadow:0 2px 8px #05091293;
+}
+.wanted-copy strong {
+  display:block;
+  color:var(--gold);
+  font-size:min(5.3vw,10svh);
+  letter-spacing:-.026em;
+  line-height:1.05;
+  transform:skewX(-8deg);
+  transform-origin:left bottom;
+}
+.wanted-copy p { font-size:min(1.96vw,4.3svh); margin:.68em 0; }
+.wanted-copy b { font:600 min(1.13vw,2.7svh) Inter,sans-serif; letter-spacing:.12em; gap:.5em; }
+.wanted-copy svg { width:1.45em; height:1.45em; stroke:var(--gold); stroke-width:2; fill:none; }
+.wanted-aircraft {
+  position:absolute;
+  right:2%;
+  top:50%;
+  transform:translateY(-50%);
+  width:56%;
+  height:calc(var(--poster-height) * .63);
+  object-fit:contain;
+  filter:drop-shadow(0 10px 8px #24040855);
+}
+.wanted-steps { display:grid; grid-template-rows:32% 68%; }
+.wanted-steps strong {
+  padding-inline:var(--edge);
+  font:700 min(1.55vw,3.5svh) Inter,sans-serif;
+  letter-spacing:.22em;
+  justify-content:center;
+  gap:1em;
+}
+.wanted-steps strong::before,.wanted-steps strong::after { content:""; height:2px; background:#e72329; flex:1; }
+.wanted-steps i { width:.36em; height:.36em; border-radius:50%; background:var(--gold); }
+.wanted-steps ul { list-style:none; margin:0; }
+.wanted-steps li { gap:1.1vw; font-size:min(1.34vw,3svh); }
+.wanted-steps li+li { border-left:1px solid #ffffff55; padding-left:4vw; }
+.wanted-steps img { width:4vw; height:min(3.4vw,7svh); object-fit:contain; }
+.wanted-contact { border-top:1px solid #ffffff38; background:#040508; }
+.wanted-contact>img { width:10%; max-height:86%; object-fit:contain; }
+.wanted-contact a { color:var(--gold); text-decoration:none; gap:.45em; }
+.wanted-contact a:hover { text-decoration:underline; }
+.wanted-contact .wanted-inquire { color:#080909; background:var(--gold); transform:skewX(-10deg); font-size:1.35em; font-weight:700; padding:.36em .75em; }
+.wanted-inquire span { font:900 1.5em/.6 Inter,sans-serif; }
+.wanted-contact div { text-transform:none; font-size:1.06em; }
+.wanted-contact div strong { display:block; font-weight:500; margin-bottom:.22em; }
+.wanted-contact div a { display:inline-flex; min-height:28px; font:600 max(13px,.86em) Inter,sans-serif; }
+.wanted-contact div a+a { margin-left:1em; }
+.wanted-partners img { width:3vw; }
+.wanted-partners small { display:block; font-size:max(11px,.83em); color:white; letter-spacing:.09em; margin-top:.25em; }
+.wanted-contact .flyer-zoom { color:#fff; font:500 .8em Inter,sans-serif; text-transform:none; border:1px solid #ffffff70; padding:.75em; border-radius:4px; cursor:zoom-in; }
+.wanted-contact svg { width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:2; }
+@media (min-width:1025px), (min-width:541px) and (orientation:landscape) {
+  .wanted-mast { justify-content:flex-start; gap:4vw; }
+  .wanted-mast img { width:21vw; }
+  .wanted-mast h1 { font-size:min(3vw,7svh); margin-top:.2em; }
+}
+@media (max-width:1024px) and (orientation:portrait), (max-width:540px) {
+  .pilot-flyer-preview {
+    height:auto;
+    grid-template-rows:auto auto auto;
+    font-size:14px;
+  }
+  .wanted-scene {
+    --mobile-scene:clamp(292px,min(100vw,47svh),610px);
+    height:calc(var(--mobile-scene) + 32px);
+    background-position:center,center,86% bottom;
+    background-size:cover,cover,auto 100%;
+    background-repeat:no-repeat;
+    background-color:#090f22;
+  }
+  .wanted-mast { padding-top:4vw; height:auto; }
+  .wanted-mast img { width:36%; }
+  .wanted-mast h1 { font-size:5.6vw; flex-direction:column; align-items:flex-end; }
+  .wanted-mast small { padding:.45em .8em; font-size:max(11px,.59em); }
+  .wanted-copy { top:max(20%,19vw); right:var(--edge); transform:none; }
+  .wanted-copy strong { width:fit-content; font-size:7.7vw; }
+  .wanted-copy strong br { display:none; }
+  .wanted-copy p { font-size:4.25vw; margin:.45em 0; }
+  .wanted-copy b { font-size:max(11px,3vw); }
+  .wanted-aircraft { width:90%; height:min(calc(var(--mobile-scene) * .48),calc(var(--mobile-scene) - 45vw)); right:5%; top:auto; bottom:24px; transform:none; }
+  .wanted-steps { display:block; }
+  .wanted-steps strong { font-size:clamp(12px,3.4vw,20px); letter-spacing:.09em; gap:.6em; }
+  .wanted-steps ul { display:grid; grid-template-columns:1fr 1.2fr; gap:16px 2vw; padding-block:18px; }
+  .wanted-steps li,.wanted-steps li+li { gap:2vw; padding:0; border:0; font-size:clamp(12px,3.45vw,18px); }
+  .wanted-steps img { width:8vw; height:8vw; }
+  .wanted-contact { display:grid; grid-template-columns:1fr 1fr; gap:14px 3vw; padding-block:16px; text-align:center; }
+  .wanted-contact>img { width:26vw; justify-self:center; max-height:none; }
+  .wanted-contact div { grid-column:1/-1; grid-row:1; font-size:clamp(15px,4.5vw,23px); }
+  .wanted-contact div a { font-size:max(13px,.84em); min-height:40px; }
+  .wanted-contact div a+a { margin-left:.55em; }
+  .wanted-contact .wanted-inquire,.wanted-contact .flyer-zoom { grid-row:2; justify-content:center; min-height:44px; font-size:clamp(14px,4vw,20px); }
+  .wanted-contact .wanted-inquire { margin-left:.3em; }
+  .wanted-partners { font-size:clamp(12px,3.5vw,17px); text-align:left; }
+  .wanted-partners img { width:8vw; }
+}
+@media (max-width:430px) and (max-height:750px) {
+  .wanted-scene { --mobile-scene:clamp(90vw,calc(100svh - 362px),96vw); }
+  .wanted-steps ul { gap:9px 2vw; padding-block:10px; }
+  .wanted-contact { padding-block:8px; gap:7px 3vw; }
+  .wanted-contact>img { width:20vw; }
+}
+@media (min-width:500px) and (max-width:1024px) and (orientation:portrait) {
+  .wanted-scene { --mobile-scene:clamp(420px,54svh,82vw); }
+  .wanted-mast { padding-top:2vw; }
+  .wanted-mast img { width:30%; }
+  .wanted-mast h1 { font-size:4.5vw; }
+  .wanted-copy { top:15vw; }
+  .wanted-copy strong { font-size:6vw; }
+  .wanted-copy p { font-size:3.1vw; }
+  .wanted-copy b { font-size:2.1vw; }
+  .wanted-aircraft { height:calc(var(--mobile-scene) - 34vw); width:80%; right:10%; }
+  .wanted-contact { padding-block:9px; }
+  .wanted-contact>img { width:16vw; }
+  .wanted-steps img { height:6vw; }
+}
+@media (min-width:701px) and (max-width:1040px) {
+  .training-team:after { background:linear-gradient(90deg,#f5f2ec 27%,#f5f2eceb 41%,transparent 58%); }
+}
+@media (max-width:1040px) and (max-height:510px) and (orientation:landscape) {
+  .training-home .main-nav { width:min(94vw,500px); padding:64px 24px 12px; }
+  .training-home .main-nav ul { display:grid; grid-template-columns:1fr 1fr; column-gap:24px; }
+  .training-home .main-nav a { padding:10px 0; min-height:44px; font-size:16px; }
+  .training-home .main-nav li:last-child { grid-column:1/-1; }
+  .training-home .main-nav .header-book { margin-top:10px; min-height:44px; }
+}
+@media (min-width:541px) and (max-width:1100px) and (orientation:landscape) {
+  .pilot-flyer-preview {
+    height:auto;
+    grid-template-rows:calc(var(--poster-height) * .67 + var(--sky-space)) auto auto;
+  }
+  .wanted-copy b { font-size:max(11px,1.13vw); }
+  .wanted-copy p { font-size:max(13px,1.96vw); }
+  .wanted-steps strong { font-size:max(12px,1.55vw); }
+  .wanted-steps { display:block; }
+  .wanted-steps ul { padding-block:14px; }
+  .wanted-steps li { font-size:max(12px,1.34vw); }
+  .wanted-steps li+li { padding-left:1.5vw; }
+  .wanted-contact {
+    display:grid;
+    grid-template-columns:12% 20% 38% 23%;
+    grid-template-rows:auto auto;
+    padding-block:10px;
+    font-size:14px;
+  }
+  .wanted-contact>img { width:100%; grid-row:1/3; }
+  .wanted-contact .wanted-inquire { grid-row:1/3; justify-content:center; font-size:1.16em; min-height:42px; }
+  .wanted-contact div { grid-row:1/3; text-align:center; }
+  .wanted-contact div a { min-height:36px; }
+  .wanted-contact div a+a { margin-left:.45em; }
+  .wanted-contact .flyer-zoom { justify-self:center; font-size:13px; padding:.45em .85em; margin-top:6px; }
+  .wanted-partners { font-size:13px; justify-content:center; }
+}
+@media (min-width:541px) and (max-width:740px) and (orientation:landscape) {
+  .wanted-steps ul { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .wanted-steps li,.wanted-steps li+li { padding:0; border:0; gap:12px; font-size:14px; }
+  .wanted-steps img { width:7vw; height:34px; }
+  .wanted-contact div a { display:flex; justify-content:center; }
+  .wanted-contact div a+a { margin:0; }
+  .wanted-contact .wanted-inquire { font-size:14px; padding-inline:4px; }
+  .wanted-inquire span { display:none; }
+}

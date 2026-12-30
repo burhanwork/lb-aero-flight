@@ -14,11 +14,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#080809">
   <link rel="icon" href="/favicon.ico">
-  <link rel="preload" as="image" imagesrcset="assets/img/racer-6-800.webp 800w, assets/img/racer-6-1280.webp 1280w, assets/img/racer-6-flight.webp 2192w" imagesizes="(min-width:701px) and (orientation:landscape) 66vw, 100vw" fetchpriority="high">
   <link rel="preload" href="assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css?v=110">
-  <link rel="stylesheet" href="css/home-training.css?v=racer-heading">
+  <link rel="stylesheet" href="css/home-training.css?v=pilot-layout-3">
 </head>
 <body class="training-home">
   <a class="training-skip" href="#main-content">Skip to content</a>
@@ -52,16 +51,54 @@
     </div>
   </header>
   <main id="main-content">
+    <section class="pilot-flyer-preview" aria-labelledby="wanted-title">
+      <div class="wanted-scene">
+        <div class="wanted-mast">
+          <img src="assets/img/pilot-team.webp" alt="Team Zia Jet Racing">
+          <h1 id="wanted-title"><span>Race Pilot Wanted</span> <small>2028 Season</small></h1>
+        </div>
+        <div class="wanted-copy">
+          <strong>Race an <br>L-29 Delfín Jet</strong>
+          <p>At the National Championship Air Races</p>
+          <b><svg aria-hidden="true"><use href="#pin"/></svg>Roswell, New Mexico</b>
+        </div>
+        <img class="wanted-aircraft" src="assets/img/pilot-lucky-13.webp" alt="Lucky 13, Team Zia's red L-29 race jet" fetchpriority="high">
+      </div>
+      <div class="wanted-steps">
+        <strong>Train <i></i> Qualify <i></i> Race</strong>
+        <ul>
+          <li><img src="assets/img/pilot-jet.webp" alt="">Flight training<br>in Moriarty, NM</li>
+          <li><img src="assets/img/pilot-test.webp" alt="">Candidate evaluation<br>&amp; test rides</li>
+          <li><img src="assets/img/pilot-helmet.webp" alt="">Race qualification<br>required</li>
+          <li><img src="assets/img/pilot-flags.webp" alt="">Seeking a special<br>pilot to join Team Zia.</li>
+        </ul>
+      </div>
+      <div class="wanted-contact">
+        <img src="assets/img/pilot-honor.webp" alt="Folds of Honor">
+        <a class="wanted-inquire" href="#race-pilot">Inquire today <span>»</span></a>
+        <div>
+          <strong>Lt. Col. Scott “Hurler” Weaver, USAF (Ret.)</strong>
+          <a href="tel:+13014378728">301-437-8728</a>
+          <a href="mailto:F16weav@gmail.com?subject=2028%20Team%20Zia%20race%20pilot%20inquiry">F16weav@gmail.com</a>
+        </div>
+        <a class="wanted-partners" href="mailto:F16weav@gmail.com?subject=2028%20Team%20Zia%20partnership%20inquiry">
+          <img src="assets/img/pilot-partners.webp" alt=""><span>Partnership opportunities<small>Seeking partnership</small></span>
+        </a>
+        <a class="flyer-zoom" href="assets/img/team-zia-2028-flyer.jpg" aria-label="Enlarge the original Lucky 13 Race Pilot Wanted flyer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7v6m-3-3h6m2 5 6 6"/></svg>View poster
+        </a>
+      </div>
+    </section>
     <section class="racer-feature" aria-labelledby="racer-six-title">
       <div class="poster-stage">
         <div class="race-scene">
-          <img class="race-aircraft" src="assets/img/racer-6-flight.webp" srcset="assets/img/racer-6-800.webp 800w, assets/img/racer-6-1280.webp 1280w, assets/img/racer-6-flight.webp 2192w" sizes="(min-width:701px) and (orientation:landscape) 66vw, 100vw" decoding="async" width="2192" height="1246" alt="Team Zia Racer 6, a red and white L-29 Delfín, in flight." fetchpriority="high">
+          <img class="race-aircraft" src="assets/img/racer-6-flight.webp" srcset="assets/img/racer-6-800.webp 800w, assets/img/racer-6-1280.webp 1280w, assets/img/racer-6-flight.webp 2192w" sizes="(min-width:701px) and (orientation:landscape) 66vw, 100vw" decoding="async" width="2192" height="1246" alt="Team Zia Racer 6, a red and white L-29 Delfín, in flight." loading="lazy">
           <div class="race-copy">
             <div class="race-brand">
               <svg aria-hidden="true"><use href="#zia"/></svg>
               <span>Team Zia <small>Jet Racing</small></span>
             </div>
-            <h1 id="racer-six-title">Racer <span>6</span></h1>
+            <h2 id="racer-six-title">Racer <span>6</span></h2>
             <p class="race-season">Aero L-29 Delfín</p>
             <a class="training-button racer-pilot-link" href="#race-pilot">2028 race pilot opening</a>
           </div>
@@ -122,9 +159,6 @@
       <div class="veteran-mark"><svg aria-hidden="true"><use href="#zia"/></svg><p><strong>Veteran-owned</strong><span>Experienced professionals <br>helping aerospace <br>innovation take flight.</span></p></div>
     </section>
     <section class="pilot-search" id="race-pilot" aria-labelledby="race-title">
-      <a class="flyer-zoom pilot-flyer-preview" href="assets/img/team-zia-2028-flyer.jpg" aria-label="Enlarge the original Lucky 13 Race Pilot Wanted flyer">
-        <img src="assets/img/team-zia-2028-flyer.jpg" srcset="assets/img/lucky-13-pilot-flyer-640.webp 640w, assets/img/team-zia-2028-flyer.jpg 1280w" sizes="(min-width:1280px) 1280px, 100vw" width="1280" height="720" alt="Lucky 13 Race Pilot Wanted, 2028 season" loading="lazy" decoding="async">
-      </a>
       <div class="training-width pilot-layout">
         <div class="pilot-info">
           <h2 id="race-title">2028 race pilot details</h2>

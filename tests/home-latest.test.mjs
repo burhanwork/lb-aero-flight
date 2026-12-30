@@ -3,13 +3,17 @@ import { readFileSync, existsSync } from 'node:fs';
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const racing = readFileSync(new URL('../racing.html', import.meta.url), 'utf8');
 assert.ok(home.includes('href="/racing/"'));
-const hero = home.indexOf('class="training-hero"');
-const race = home.indexOf('id="race-pilot"');
-assert.ok(home.indexOf('class="racer-feature"') < hero && hero < home.indexOf('id="training"') && home.indexOf('id="training"') < race);
+const main = home.split('<main id="main-content">')[1].split('</main>')[0];
+assert.match(main, /<img class="wanted-aircraft"[^>]*fetchpriority="high"/);
+assert.ok(main.split('</section>')[0].includes('href="assets/img/team-zia-2028-flyer.jpg"'));
+assert.deepEqual(Array.from(main.matchAll(/<section class="([^"]+)"/g), m => m[1]), [
+  'pilot-flyer-preview', 'racer-feature', 'training-hero', 'training-program', 'training-promo training-width',
+  'training-team', 'pilot-search'
+]);
 assert.ok(home.includes('href="#race-pilot"'));
-assert.ok(home.includes('racer-6-flight.webp'), 'Preload the Racer 6 photograph');
+assert.ok(home.includes('racer-6-flight.webp'), 'Keep the Racer 6 photograph');
 assert.ok(existsSync(new URL('../assets/img/racer-6-flight.webp',import.meta.url)));
-assert.ok(home.includes("Lucky 13 Race Pilot Wanted, 2028 season"));
+assert.ok(home.includes("Race Pilot Wanted</span> <small>2028 Season"));
 const search = home.split('id="race-pilot"')[1].split('</section>')[0];
 assert.ok(search.includes('<dialog class="poster-viewer"'));
 for (const phrase of ['2028 National Championship Air Races', 'Roswell, New Mexico', 'Flight training in Moriarty', 'Candidate evaluation and test rides', 'Race qualification required', 'tel:+13014378728', 'href="assets/img/team-zia-2028-flyer.jpg"']) {
